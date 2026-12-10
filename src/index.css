@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-hadith: 'Amiri', 'Traditional Arabic', serif;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  html {
+    font-family: var(--font-ui);
+    direction: rtl;
+    background-color: #14172b;
+    color: #faeccb;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-hadith {
+  font-family: var(--font-hadith);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.hadith-justified {
+  font-family: var(--font-hadith);
+  text-align: justify;
+  text-align-last: right;
+  text-justify: inter-word;
+  line-height: 2.2;
+  word-spacing: 0.04em;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Warm lantern-gold tactile action button for learning stages */
+.tactile-gold {
+  background-color: #f2b857;
+  color: #151018;
+  box-shadow: 0 4px 0 0 #b87e22;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+.tactile-gold:hover:not(:disabled) {
+  background-color: #f7c774;
+}
+
+.tactile-gold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #b87e22;
+}
+
+/* Deep twilight tactile surface button */
+.tactile-twilight {
+  box-shadow: 0 3px 0 0 #0c0d1b;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, background-color 150ms ease;
+}
+
+.tactile-twilight:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0c0d1b;
+}
+
+/* Lantern-Lit Obsidian & Gold Filigree Start CTA */
+.obsidian-filigree-lockup {
+  animation: obsidian-float 4.5s ease-in-out infinite;
+}
+
+.obsidian-filigree-btn {
+  position: relative;
+  overflow: hidden;
+  background: rgba(15, 17, 34, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #faeccb;
+  border: 1.5px solid #f2b857;
+  border-radius: 6px;
+  box-shadow:
+    0 12px 32px rgba(6, 8, 18, 0.72),
+    0 0 22px rgba(242, 184, 87, 0.14),
+    inset 0 0 18px rgba(242, 184, 87, 0.08);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    background-color 220ms ease;
+}
+
+/* Inner delicate gold filigree hairline */
+.obsidian-filigree-btn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(242, 184, 87, 0.34);
+  border-radius: 3px;
+  pointer-events: none;
+  transition: border-color 220ms ease;
+}
+
+/* Subtle thin golden light sheen tracing smoothly along the border every 4s */
+.obsidian-filigree-btn::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 6px;
+  padding: 1.5px;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255, 240, 168, 0.92) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-size: 260% 260%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: filigree-border-sheen 4s ease-in-out infinite;
+}
+
+.obsidian-filigree-btn:hover:not(:disabled),
+.obsidian-filigree-btn:focus-visible:not(:disabled) {
+  background: rgba(19, 22, 43, 0.88);
+  border-color: #ffe496;
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 38px rgba(6, 8, 18, 0.8),
+    0 0 34px rgba(242, 184, 87, 0.36),
+    inset 0 0 32px rgba(242, 184, 87, 0.24);
+}
+
+.obsidian-filigree-btn:hover:not(:disabled)::before,
+.obsidian-filigree-btn:focus-visible:not(:disabled)::before {
+  border-color: rgba(255, 228, 150, 0.62);
+}
+
+.obsidian-filigree-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.obsidian-hover-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(242, 184, 87, 0.24) 0%,
+    rgba(242, 184, 87, 0.08) 46%,
+    transparent 76%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.obsidian-filigree-btn:hover .obsidian-hover-bloom,
+.obsidian-filigree-btn:focus-visible .obsidian-hover-bloom {
+  opacity: 1;
+}
+
+@keyframes obsidian-float {
+  0%, 100% {
+    transform: translateY(-2.5px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes filigree-border-sheen {
+  0%, 58% {
+    background-position: 140% 0%;
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.95;
+  }
+  92% {
+    background-position: -60% 100%;
+    opacity: 0.85;
+  }
+  100% {
+    background-position: -60% 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes top-cta-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-top-cta-reveal {
+  animation: top-cta-reveal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Continuous progressive dim-to-gold Hadith illumination */
+.hadith-word {
+  color: rgba(250, 236, 203, 0.36);
+  text-shadow: none;
+  transition: color 350ms ease, text-shadow 350ms ease;
+}
+
+.hadith-word-unread {
+  color: rgba(250, 236, 203, 0.36);
+  text-shadow: none;
+}
+
+.hadith-word-read {
+  color: #f2b857;
+  text-shadow: 0 0 8px rgba(242, 184, 87, 0.22);
+}
+
+.hadith-word-active {
+  color: #ffe496;
+  text-shadow: 0 0 14px rgba(255, 228, 150, 0.62);
+}
+
+/* Molten-gold progress gauge shimmer & celebratory pixel sparks */
+.molten-gold-fill {
+  background: linear-gradient(
+    90deg,
+    #cf7b1c 0%,
+    #f2b857 32%,
+    #fff0a8 50%,
+    #f2b857 68%,
+    #cf7b1c 100%
+  );
+  background-size: 220% 100%;
+  animation: molten-shimmer 2.4s linear infinite;
+}
+
+@keyframes molten-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.progress-triumph-pulse {
+  animation: progress-triumph 1.6s ease-in-out infinite;
+}
+
+@keyframes progress-triumph {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(242, 184, 87, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(255, 226, 138, 0.85);
+  }
+}
+
+@keyframes pixel-spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -14px))) scale(0.4);
+  }
+}
+
+.pixel-spark-dot {
+  animation: pixel-spark-burst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lantern-node-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.16);
+  }
+}
+
+.lantern-node-pulse {
+  animation: lantern-node-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes stage-spark-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.stage-spark-twinkle {
+  animation: stage-spark-twinkle 2.1s ease-in-out infinite;
+}
+
+/* Smooth ~200ms cross-fade for Left Page chapter preview in the open manuscript */
+@keyframes folio-crossfade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.folio-crossfade {
+  animation: folio-crossfade 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Clean subtle dark-gold scrollbar only when tiny viewports ever scroll */
+.manuscript-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 184, 87, 0.32) rgba(20, 23, 43, 0.6);
+}
+
+.manuscript-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.manuscript-scroll::-webkit-scrollbar-track {
+  background: rgba(20, 23, 43, 0.6);
+}
+
+.manuscript-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 184, 87, 0.32);
+  border-radius: 9999px;
+}
+
+.winding-node-offset {
+  transform: translateX(calc(var(--winding-x, 0px) * 0.47));
+}
+
+@media (min-width: 640px) {
+  .winding-node-offset {
+    transform: translateX(var(--winding-x, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-gold,
+  .tactile-twilight,
+  .obsidian-filigree-lockup,
+  .obsidian-filigree-btn,
+  .obsidian-filigree-btn::after,
+  .obsidian-hover-bloom,
+  .animate-top-cta-reveal,
+  .hadith-word,
+  .molten-gold-fill,
+  .progress-triumph-pulse,
+  .pixel-spark-dot,
+  .lantern-node-pulse,
+  .stage-spark-twinkle,
+  .folio-crossfade {
+    transition: none;
+    animation: none;
+  }
+}

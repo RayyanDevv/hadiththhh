@@ -1,0 +1,6 @@
+{
+  "name": "hadithduo",
+  "description": "منصة تفاعلية ممتعة لحفظ حديث جبريل عليه السلام خطوة بخطوة بأسلوب التعلم الذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
